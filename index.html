@@ -13,6 +13,7 @@ header{background:var(--ac);color:#fff;padding:16px;text-align:center}
 header h1{margin:0;font-size:1.25rem}
 nav{display:flex;gap:6px;padding:8px;position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);z-index:5;overflow-x:auto}
 nav button{flex:1;min-width:76px;padding:9px 6px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer}
+nav a{flex:1;min-width:76px;padding:9px 6px;border:1px solid var(--ac);color:var(--ac);border-radius:10px;font-size:.9rem;text-align:center;text-decoration:none;background:var(--cd)}
 nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 main{max-width:800px;margin:0 auto;padding:0 12px 40px}
 .card,details{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
@@ -31,11 +32,27 @@ input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px
 .fc{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer}
 .res{background:var(--bg);border-radius:8px;padding:8px;margin-top:6px}
 .hide{display:none}
+
+header{background:linear-gradient(135deg,var(--ac),#0d47a1);padding:18px 16px 14px;border-radius:0 0 18px 18px}
+header p{margin:2px 0 0;opacity:.9;font-size:.82rem}
+nav button{transition:.15s;font-weight:bold}nav button:active{transform:scale(.96)}
+.card,details{box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.opt{transition:.15s}.opt:active{transform:scale(.99)}.opt:not(:disabled):hover{border-color:var(--ac)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chip{white-space:nowrap;padding:6px 12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:20px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fcard summary{display:flex;align-items:center;gap:6px}
+.fcard[open]{border-color:var(--ac)}
+.ex{background:var(--okb);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.93rem}
+.nt{background:var(--nob);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.93rem}
+.b{font-size:.72rem;padding:1px 8px;border-radius:10px;background:var(--bd);color:var(--mu);font-weight:normal}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{border:1px solid var(--bd);padding:5px 8px;text-align:right}
+.good{color:var(--ok);font-weight:bold}.bad{color:var(--no);font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>⚡ دورة الفنيين الجدد – مذاكرة تفاعلية</h1></header>
-<nav id="nav"><button data-t="sum" class="on">الملخص</button><button data-t="fc">بطاقات</button><button data-t="ex">امتحان</button><button data-t="calc">حاسبات</button></nav>
+<header><h1>⚡ دورة الفنيين الجدد</h1><p id="hs"></p></header>
+<nav id="nav"><button data-t="sum" class="on">📘 الملخص</button><button data-t="fc">🃏 بطاقات</button><button data-t="ex">📝 امتحان</button><button data-t="fm">📐 القوانين</button><button data-t="calc">🧮 حاسبات</button></nav>
 <main>
 <div id="sum"><input id="q" placeholder="🔍 ابحث في الملخص (مثلاً: عداد، كابل، RMU)"><div id="sl"></div>
 <p class="src">المصدر: ملفات الدورة (أساسيات، القدرة، العدادات، الكابلات، المحولات، السلامة، الجهد المنخفض، الجهد المتوسط الأرضية، مذكرة الأسبوع الثالث). راجع مدربك لأي رقم تشك فيه.</p></div>
@@ -47,10 +64,14 @@ input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px
 <label>الموضوع</label><select id="tp"></select>
 <label>المستوى</label><select id="df"><option value="mix">نموذج امتحان كامل: 40 سهل + 30 متوسط + 30 صعب</option><option value="s">سهل</option><option value="m">متوسط</option><option value="h">صعب</option><option value="all">كل المستويات (مخلوط)</option></select>
 <label>عدد الأسئلة (لا يؤثر على النموذج الكامل)</label><select id="cnt"><option value="10">10</option><option value="20">20</option><option value="999" selected>الكل</option></select>
-<button class="btn" id="go">ابدأ</button></div>
+<button class="btn" id="go">ابدأ</button><div class="src" id="bst"></div></div>
 <div id="exq" class="hide"><div class="src" id="pr"></div><div class="pb"><i id="pbi"></i></div><div class="card"><b id="qt"></b><div id="qo"></div><div id="fb" class="fb hide"></div></div><button class="btn hide" id="nx">التالي ←</button></div>
 <div id="exr" class="card hide"></div></div>
 
+<div id="fm" class="hide"><input id="fq" placeholder="🔍 ابحث في القوانين (كابل، عداد، مكثف)"><div class="chips" id="chips"></div>
+<div style="display:flex;gap:6px"><button class="btn s" id="oa">فتح الكل</button><button class="btn s" id="ca">قفل الكل</button></div>
+<div class="card"><b>أرقام تُحفظ</b><table><tr><td>√3</td><td>1.732</td><td>√3 × 380</td><td>658.2</td></tr><tr><td>التيار على 380 V</td><td>≈ 1.52 × kVA</td><td>ثانوي محول التيار</td><td>5 A</td></tr><tr><td>حد المباشر وغير المباشر</td><td>100 A</td><td>انحناء الكابل</td><td>15 × القطر</td></tr><tr><td>نيوترال / أرضي</td><td>60% / 25%</td><td>ألومنيوم مقابل نحاس</td><td>× 1.6</td></tr></table></div>
+<div id="fl"></div><p class="src">«من الدورة» = ورد في ملفات الدورة. «قياسي» = قانون معروف أضفته لتكتمل الصورة. راجع المدرب فيما يخص الامتحان.</p></div>
 <div id="calc" class="hide">
 <div class="card"><b>1) القدرة ومعامل القدرة</b>
 <select id="ph"><option value="1">فاز واحد</option><option value="1.732">ثلاثي الأوجه</option></select>
@@ -63,7 +84,10 @@ input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px
 <input id="ct" type="number" placeholder="ابتدائي محول التيار (مثلاً 200 من 200/5)">
 <input id="pt" type="number" placeholder="ابتدائي محول الجهد (اختياري، مثلاً 11000)"><input id="ps" type="number" value="110" placeholder="ثانوي محول الجهد (110)">
 <input id="rd" type="number" placeholder="قراءة العداد kWh">
-<button class="btn" id="b3">احسب</button><div class="res" id="r3"></div></div></div>
+<button class="btn" id="b3">احسب</button><div class="res" id="r3"></div></div>
+<div class="card"><b>4) قانون أوم (اترك المجهول فارغاً)</b><input id="ov" type="number" placeholder="الجهد V"><input id="oi" type="number" placeholder="التيار A"><input id="or" type="number" placeholder="المقاومة Ω"><button class="btn" id="b4">احسب</button><div class="res" id="r4"></div></div>
+<div class="card"><b>5) حجم المكثفات وتحسين معامل القدرة</b><input id="qp" type="number" placeholder="القدرة الفعالة P بالكيلووات"><input id="q1" type="number" step="0.01" placeholder="معامل القدرة الحالي (مثلاً 0.7)"><input id="q2" type="number" step="0.01" placeholder="المعامل المطلوب (مثلاً 0.95)"><button class="btn" id="b5">احسب</button><div class="res" id="r5"></div></div>
+<div class="card"><b>6) هبوط الجهد في الكابل</b><select id="vk"><option value="1.732">ثلاثي الأوجه</option><option value="2">فاز واحد</option></select><input id="vi" type="number" placeholder="التيار A"><input id="vr" type="number" step="0.001" placeholder="مقاومة الكابل Ω لكل كم"><input id="vl" type="number" placeholder="الطول بالمتر"><input id="vv" type="number" value="380" placeholder="الجهد V"><button class="btn" id="b6">احسب</button><div class="res" id="r6"></div></div></div>
 </main>
 <script>
 function $(i){return document.getElementById(i)}
@@ -208,11 +232,11 @@ if(ok)sco++;else{b.classList.add("no");wr.push(q)}
 var f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=(ok?"✔ إجابة صحيحة. ":"✘ إجابة خاطئة. الصحيح: <b>"+q[2][0]+"</b>. ")+"<br><b>ليه؟</b> "+q[3];
 $("nx").textContent=qi==cur.length-1?"عرض النتيجة":"التالي ←";$("nx").classList.remove("hide");$("pr").textContent="السؤال "+(qi+1)+" من "+cur.length+" – الصحيح حتى الآن: "+sco}
 $("nx").onclick=function(){qi++;if(qi<cur.length)show();else fin()};
-function fin(){$("exq").classList.add("hide");var p=Math.round(sco/cur.length*100),h="<h3 style='margin-top:0'>النتيجة: "+sco+" من "+cur.length+" ("+p+"%)</h3><p>"+(p>=85?"ممتاز، أنت جاهز.":p>=65?"جيد، راجع الأخطاء التالية.":"راجع الملخص ثم أعد المحاولة.")+"</p>";
+function fin(){$("exq").classList.add("hide");var p=Math.round(sco/cur.length*100);try{if(p>(+localStorage.getItem("fb")||0))localStorage.setItem("fb",p)}catch(e){}var h="<h3 style='margin-top:0'>النتيجة: "+sco+" من "+cur.length+" ("+p+"%)</h3><p>"+(p>=85?"ممتاز، أنت جاهز.":p>=65?"جيد، راجع الأخطاء التالية.":"راجع الملخص ثم أعد المحاولة.")+"</p>";
 var lv={s:[0,0],m:[0,0],h:[0,0]};cur.forEach(function(q){lv[q[4]][1]++});cur.forEach(function(q){if(wr.indexOf(q)<0)lv[q[4]][0]++});h+="<p>سهل: "+lv.s[0]+"/"+lv.s[1]+" – متوسط: "+lv.m[0]+"/"+lv.m[1]+" – صعب: "+lv.h[0]+"/"+lv.h[1]+"</p>";
 if(wr.length){h+="<b>أسئلة أخطأت فيها:</b><ul>";wr.forEach(function(q){h+="<li>"+q[1]+"<br><b>الصحيح:</b> "+q[2][0]+" – "+q[3]+"</li>"});h+="</ul><button class='btn' id='rt'>أعد الأسئلة الخاطئة فقط</button> "}
 h+="<button class='btn s' id='rs2'>امتحان جديد</button>";$("exr").innerHTML=h;$("exr").classList.remove("hide");
-if($("rt"))$("rt").onclick=function(){var w=wr.slice();$("cnt").value="999";start(w)};$("rs2").onclick=function(){$("exr").classList.add("hide");$("exs").classList.remove("hide")}}
+if($("rt"))$("rt").onclick=function(){var w=wr.slice();$("cnt").value="999";start(w)};$("rs2").onclick=function(){$("exr").classList.add("hide");$("exs").classList.remove("hide");showBest()}}
 /* ---------- حاسبات ---------- */
 function n(i){return parseFloat($(i).value)}
 $("b1").onclick=function(){var k=+$("ph").value,v=n("cv"),i=n("ci"),p=n("cp");if(!(v>0&&i>0&&p>0&&p<=1)){$("r1").textContent="أدخل جهداً وتياراً ومعامل قدرة بين 0 و1.";return}
@@ -224,10 +248,64 @@ $("r2").innerHTML=r};
 $("b3").onclick=function(){var c=n("ct"),pp=n("pt"),ps=n("ps"),rd=n("rd");if(!(c>0)){$("r3").textContent="أدخل ابتدائي محول التيار.";return}
 var k=c/5,t="نسبة التيار = "+c+"/5 = "+k;if(pp>0&&ps>0){var vr=pp/ps;k*=vr;t+="<br>نسبة الجهد = "+pp+"/"+ps+" = "+vr}
 t+="<br><b>ثابت المحاسبة = "+k+"</b>";if(rd>=0)t+="<br>الاستهلاك الفعلي = "+rd+" × "+k+" = <b>"+(rd*k)+" kWh</b>";$("r3").innerHTML=t};
+var G=[
+["١) أساسيات",[
+["قانون أوم",["V = I × R","I = V ÷ R","R = V ÷ I"],"V الجهد بالفولت، I التيار بالأمبير، R المقاومة بالأوم. استخدمه لإيجاد أي مجهول من اثنين.","مقاومة 44 Ω على 220 V ← I = 220 ÷ 44 = 5 A.","","قياسي"],
+["توصيل المقاومات",["توالي: Rs = R1 + R2 + …","توازي: 1/Rp = 1/R1 + 1/R2","مقاومتان بالتوازي: Rp = (R1×R2) ÷ (R1+R2)"],"في التوالي يمر نفس التيار في الكل، وفي التوازي يكون الجهد واحداً على الكل، والمقاومة المكافئة للتوازي أصغر من أصغر مقاومة.","15 Ω مع 30 Ω توازي ← (15×30) ÷ 45 = 10 Ω.","","قياسي"],
+["تقسيم الجهد",["V1 = V × R1 ÷ (R1 + R2)"],"مقاومتان على التوالي يتوزع الجهد بنسبة المقاومة، فالأكبر تأخذ جهداً أكبر.","60 V على 2R و R توالي ← جهد 2R = 60 × 2R ÷ 3R = 40 V.","لا تحتاج قيمة R لأنها تُحذف في النسبة.","قياسي"],
+["مقاومة الموصل",["R = ρ × L ÷ A","G = 1 ÷ R"],"ρ المقاومية، L الطول، A مساحة المقطع. كلما زاد الطول زادت المقاومة، وكلما زاد المقطع قلت. التوصيلية G هي مقلوب المقاومة.","كابل أطول مرتين ← مقاومته مرتين، وبمقطع مضاعف ← نصف المقاومة.","","الدورة"]
+]],
+["٢) القدرة",[
+["القدرة الأساسية",["P = V × I","P = I² × R","P = V² ÷ R"],"الصيغ الثلاث متكافئة وتختلف حسب المعلوم لديك.","10 A في 5 Ω ← P = 100×5 = 500 W. و220 V على 44 Ω ← P = 48400 ÷ 44 = 1100 W.","","الدورة"],
+["فاز واحد (تيار متردد)",["P = V × I × cosφ","S = V × I","Q = V × I × sinφ"],"P الفعالة بالوات، S الظاهرية VA، Q غير الفعالة VAR. معامل القدرة cosφ يقلل الشغل الفعلي عن الظاهري.","220 V و10 A و0.8 ← P = 1760 W، S = 2200 VA، Q = 1320 VAR.","2200 هي S وليست القدرة الفعالة.","الدورة"],
+["ثلاثي الأوجه",["P = √3 × V × I × cosφ","S = √3 × V × I","Q = √3 × V × I × sinφ"],"V هو جهد الخط بين وجهين (380)، وI تيار الخط.","380 V و20 A و0.8 ← P = 10.53 kW، S = 13.16 kVA، Q = 7.9 kVAR.","لا تنسَ √3 ولا cosφ.","الدورة"],
+["مثلث القدرة",["S² = P² + Q²","cosφ = P ÷ S","tanφ = Q ÷ P"],"P وQ متعامدتان، وS هي الوتر، فاستخدم فيثاغورث. لا تجمع P وQ جمعاً حسابياً.","P = 800 W و cosφ = 0.6 ← S = 1333 VA، Q = √(1333² − 800²) = 1067 VAR.","S أكبر دائماً من P وQ.","الدورة"],
+["التيار من القدرة (ثلاثي)",["I = P ÷ (√3 × V × cosφ)","I = kVA × 1000 ÷ (√3 × V)"],"الأولى إذا كان معلوماً kW ومعامل القدرة، والثانية إذا كان معلوماً kVA.","محرك 15 kW و380 V و0.85 ← I = 15000 ÷ (1.732×380×0.85) = 26.8 A. وبالتقريب: التيار ≈ 1.52 × kVA.","","الدورة"],
+["الطاقة",["E (kWh) = P (kW) × t (ساعة)"],"الطاقة هي ما يسجله العداد ويُحاسب عليه المشترك.","5 kW لمدة 4 ساعات ← 20 kWh.","","قياسي"]
+]],
+["٣) معامل القدرة",[
+["حجم المكثفات المطلوب",["Qc = P × (tanφ1 − tanφ2)"],"φ1 قبل التحسين وφ2 بعده. وQc بالـ kVAR. استخدم tan(acos(pf)) لكل معامل.","100 kW من 0.7 إلى 0.95 ← 100 × (1.020 − 0.329) = 69 kVAR.","لا تزد السعة عن المطلوب حتى لا يتقدم معامل القدرة.","قياسي"],
+["انخفاض التيار بعد التحسين",["I2 ÷ I1 = cosφ1 ÷ cosφ2"],"مع ثبات القدرة الفعالة يتناسب التيار عكسياً مع معامل القدرة.","من 0.7 إلى 0.95 ← 0.7 ÷ 0.95 = 0.737، أي ينخفض التيار نحو 26%.","","الدورة"],
+["فواقد الكابل",["Ploss = 3 × I² × R  (ثلاثي)"],"الفاقد يتناسب مع مربع التيار، فخفض التيار قليلاً يخفض الفاقد كثيراً.","التيار × 0.737 ← الفاقد × 0.543، أي ينخفض نحو 46%.","","قياسي"]
+]],
+["٤) العدادات",[
+["سعة العداد",["I = kVA × 1000 ÷ (1.732 × 380)"],"إذا كان التيار حتى 100 A فالعداد مباشر، وأكثر من ذلك فعداد 5 A بمحولات تيار.","65 kVA ← 98.8 A ← مباشر. 130 kVA ← 197.5 A ← محول 200/5. 134 kVA ← 203.6 A ← محول 300/5.","اختر أقرب محول قياسي أكبر من التيار: 200، 300، 400، 500، 600، 800، 1000.","الدورة"],
+["ثابت المحاسبة",["جهد منخفض: K = Ipri ÷ 5","جهد متوسط: K = (Ipri ÷ 5) × (Vpri ÷ Vsec)","الفعلي = القراءة × K"],"نسبة التحويل تُضرب في قراءة العداد للحصول على الاستهلاك الحقيقي.","200/5 وقراءة 10 ← K = 40 ← 400 kWh. و300/5 مع 11000/110 ← K = 60 × 100 = 6000.","في العداد المبرمج بالنسب يكون K = 1.","الدورة"],
+["معامل القدرة السنوي",["PF = cos( atan( kVARh ÷ kWh ) )"],"يُحسب من قراءتي kWh وkVARh التراكميتين للعداد الثلاثي.","kWh = 800000 وkVARh = 600000 ← tanφ = 0.75 ← cosφ = 0.8.","","الدورة"]
+]],
+["٥) المحولات",[
+["نسبة التحويل",["V1 ÷ V2 = N1 ÷ N2 = I2 ÷ I1"],"الجهد يتناسب مع عدد اللفات، والتيار عكسياً. لذلك الابتدائي لفاته أكثر وتياره أقل.","11000/380 ← النسبة 28.9. الثانوي تياره أكبر بـ 28.9 مرة.","هذه القيم مثالية، والفعلي يختلف قليلاً بسبب الفواقد.","قياسي"],
+["تيارات المحول",["I = kVA × 1000 ÷ (√3 × V)"],"تُحسب لكل جانب بجهده. وعلى أساسها يُختار القاطع والكابل.","500 kVA: الابتدائي 26.2 A على 11 kV، والثانوي 759.7 A على 380 V.","","قياسي"],
+["نسبة التحميل",["% = الحمل kVA ÷ القدرة الاسمية kVA × 100"],"تُبين مدى استغلال المحول.","400 kVA على محول 500 ← 80%.","","قياسي"]
+]],
+["٦) الكابلات واللوحات",[
+["هبوط الجهد",["ثلاثي: ΔV = √3 × I × R × L ÷ 1000","فاز واحد: ΔV = 2 × I × R × L ÷ 1000","ΔV% = ΔV ÷ V × 100"],"R مقاومة الكابل بالأوم لكل كم، وL الطول بالمتر. الصيغة تقريبية لأنها تهمل المفاعلة.","100 A وR = 0.387 Ω/كم وطول 200 م ← ΔV = 13.4 V ← 3.5% من 380 V.","الحد المتعارف عليه نحو 3% للإنارة و5% لباقي الأحمال، ولم أتحقق منه في نص الكود المصري.","الدورة"],
+["نصف قطر الانحناء",["R ≥ 15 × D"],"D قطر الكابل الخارجي. الانحناء الأحد يتلف العزل.","كابل قطره 30 مم ← لا ينحني أقل من 450 مم.","","الدورة"],
+["الألومنيوم والنحاس",["A(Al) ≈ 1.6 × A(Cu)"],"الألومنيوم أقل توصيلاً فيحتاج مقطعاً أكبر لنفس التيار.","نحاس 50 مم² ← ألومنيوم نحو 80 مم².","","الدورة"],
+["قضبان اللوحة",["نيوترال ≥ 60% × مقطع بارة الوجه","أرضي ≥ 25% × مقطع بارة الوجه"],"تحدد أقل مقطع لقضيب النيوترال وقضيب الأرضي.","بارة وجه 200 مم² ← نيوترال 120 مم² وأرضي 50 مم².","","الدورة"]
+]]
+];
+var fh="";G.forEach(function(sc,si){sc[1].forEach(function(f){fh+='<details class="fcard" data-s="'+(si+1)+'"><summary>'+f[0]+' <span class="b">'+f[5]+'</span></summary>'+f[1].map(function(x){return'<div class="f">'+x+'</div>'}).join("")+'<div>'+f[2]+'</div><div class="ex"><b>مثال:</b> '+f[3]+'</div>'+(f[4]?'<div class="nt"><b>انتبه:</b> '+f[4]+'</div>':'')+'</details>'})});
+$("fl").innerHTML=fh;var FS=0;
+$("chips").innerHTML='<button class="chip on" data-s="0">الكل</button>'+G.map(function(x,i){return'<button class="chip" data-s="'+(i+1)+'">'+x[0]+'</button>'}).join("");
+function flt(){var v=$("fq").value.trim();document.querySelectorAll("#fl .fcard").forEach(function(c){c.style.display=(!FS||c.dataset.s==FS)&&(!v||c.textContent.indexOf(v)>-1)?"":"none"})}
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;FS=+b.dataset.s;document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.toggle("on",x==b)});flt()};
+$("fq").oninput=flt;
+$("oa").onclick=function(){document.querySelectorAll("#fl .fcard").forEach(function(d){d.open=true})};$("ca").onclick=function(){document.querySelectorAll("#fl .fcard").forEach(function(d){d.open=false})};
+function nz(i){var v=$(i).value;return v===""?NaN:parseFloat(v)}
+$("b4").onclick=function(){var v=nz("ov"),i=nz("oi"),r=nz("or"),m=[v,i,r].filter(isNaN).length;if(m!=1){$("r4").textContent="املأ خانتين واترك المجهول فارغاً.";return}
+$("r4").innerHTML=isNaN(v)?"V = I × R = <b>"+(i*r).toFixed(2)+" فولت</b>":isNaN(i)?"I = V ÷ R = <b>"+(v/r).toFixed(2)+" أمبير</b>":"R = V ÷ I = <b>"+(v/i).toFixed(2)+" أوم</b>"};
+$("b5").onclick=function(){var P=nz("qp"),a=nz("q1"),b=nz("q2");if(!(P>0&&a>0&&b>0&&a<b&&b<=1)){$("r5").textContent="أدخل P، ومعامل حالي أقل من المطلوب، وكلاهما بين 0 و1.";return}
+var t=function(p){return Math.tan(Math.acos(p))},Q=P*(t(a)-t(b));$("r5").innerHTML="المكثفات المطلوبة = <b>"+Q.toFixed(1)+" kVAR</b><br>انخفاض التيار ≈ <b>"+((1-a/b)*100).toFixed(0)+"%</b><br>انخفاض فواقد الكابل ≈ <b>"+((1-(a/b)*(a/b))*100).toFixed(0)+"%</b>"};
+$("b6").onclick=function(){var k=+$("vk").value,I=nz("vi"),R=nz("vr"),L=nz("vl"),V=nz("vv");if(!(I>0&&R>0&&L>0&&V>0)){$("r6").textContent="أدخل كل القيم.";return}
+var d=k*I*R*L/1000,p=d/V*100,c=p<=3?"good":p<=5?"":"bad",m=p<=3?"ضمن حد الإنارة (3%) والقوى (5%)":p<=5?"ضمن حد القوى (5%) وأعلى من حد الإنارة":"يتجاوز 5%، زد المقطع أو قلل الطول";
+$("r6").innerHTML="ΔV = <b>"+d.toFixed(2)+" V</b> = <b>"+p.toFixed(2)+"%</b><br><span class='"+c+"'>"+m+"</span><br><span class='src'>تقريبي (يهمل المفاعلة)، والحدود متعارف عليها وغير محققة من نص الكود المصري.</span>"};
+function showBest(){try{var b=localStorage.getItem("fb");$("bst").textContent=b?"أفضل نتيجة لك: "+b+"%":""}catch(e){}}
+$("hs").textContent=Q.length+" سؤال • "+G.reduce(function(a,x){return a+x[1].length},0)+" قانون • "+C.length+" بطاقة";showBest();
+
 /* ---------- التبويبات ---------- */
-$("nav").onclick=function(e){var b=e.target.closest("button");if(!b)return;["sum","fc","ex","calc"].forEach(function(t){$(t).classList.toggle("hide",t!=b.dataset.t)});document.querySelectorAll("#nav button").forEach(function(x){x.classList.toggle("on",x==b)});window.scrollTo(0,0)};
+$("nav").onclick=function(e){var b=e.target.closest("button");if(!b)return;["sum","fc","ex","fm","calc"].forEach(function(t){$(t).classList.toggle("hide",t!=b.dataset.t)});document.querySelectorAll("#nav button").forEach(function(x){x.classList.toggle("on",x==b)});window.scrollTo(0,0)};
 rs();sc();
 </script>
 </body>
 </html>
-
